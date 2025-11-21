@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vaishnavi Girkar — Web Developer Portfolio</title>
+  <meta name="description" content="Personal portfolio of Vaishnavi Girkar — web developer. Projects, skills, experience, and contact." />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#0f1724;
+      --muted:#9aa4c0;
+      --accent1: linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      --glass-border: rgba(255,255,255,0.06);
+      --success: #22c55e;
+      --danger:#ff6b6b;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(37,117,252,0.07), transparent 10%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(106,17,203,0.06), transparent 8%),
+        var(--bg);
+      -webkit-font-smoothing:antialiased;
+      color:#eef2ff;
+      line-height:1.45;
+      padding:28px;
+    }
+
+    /* Container */
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      gap:28px;
+      grid-template-columns: 1fr;
+    }
+
+    /* top nav */
+    header{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:center;
+      position:sticky;
+      top:20px;
+      z-index:30;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:10px;
+      border-radius:12px;
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(6px);
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:var(--accent1);
+      display:grid;place-items:center;
+      font-weight:700;font-family:Poppins, sans-serif;
+      box-shadow:0 6px 20px rgba(37,117,252,0.12);
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:14px;
+      font-weight:600;
+      transition:color .18s,transform .18s;
+    }
+    nav a:hover{color:#fff; transform:translateY(-2px)}
+
+    /* hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      align-items:center;
+    }
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-top:8px}
+      nav{display:none}
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:28px;
+      border:1px solid var(--glass-border);
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    }
+    .headline{
+      font-family:Poppins, sans-serif;
+      font-size:28px;
+      margin:0 0 12px 0;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .typed{
+      color:#cfe5ff;
+    }
+    .sub{
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:10px 14px;border-radius:12px;
+      color:#fff;font-weight:700;cursor:pointer;
+      transition:transform .15s, box-shadow .15s;
+    }
+    .btn.primary{
+      background:var(--accent1);
+      border:0;
+      box-shadow: 0 8px 30px rgba(37,117,252,0.18);
+    }
+    .btn:hover{transform:translateY(-4px)}
+    .socials{display:flex;gap:8px;margin-left:auto}
+
+    /* avatar card */
+    .avatar-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      border:1px solid var(--glass-border);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+    .avatar{
+      width:180px;height:180px;border-radius:18px;border:1px solid rgba(255,255,255,0.06);
+      display:grid;place-items:center;
+      background:linear-gradient(180deg,#0f1724 0%, rgba(255,255,255,0.02) 100%);
+      overflow:hidden;
+      position:relative;
+    }
+    /* simple SVG avatar */
+    .avatar svg{width:100%;height:100%;display:block}
+    .tag{font-weight:600;color:var(--muted)}
+    .contact-mini{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .chip{background:var(--glass);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);font-weight:600;color:var(--muted);}
+
+    /* about */
+    section{background:transparent}
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:22px;
+      border:1px solid var(--glass-border);
+      box-shadow: 0 6px 28px rgba(2,6,23,0.5);
+    }
+    .about-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}
+    @media (max-width:980px){ .about-grid{grid-template-columns:1fr} }
+
+    .about p{color:var(--muted)}
+    .timeline{display:flex;flex-direction:column;gap:10px}
+    .timeline-item{background:var(--glass-2);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .timeline-item h4{margin:0 0 6px 0;font-size:15px}
+    .timeline-item p{margin:0;color:var(--muted);font-size:13px}
+
+    /* skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width:900px){ .skills-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:520px){ .skills-grid{grid-template-columns:1fr} }
+
+    .skill{
+      padding:12px;border-radius:12px;background:var(--glass);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .skill h5{margin:0 0 8px 0;font-size:14px}
+    .stars{display:inline-flex;gap:4px;vertical-align:middle}
+    .star{opacity:0.95}
+    .progress{
+      height:10px;background:rgba(255,255,255,0.04);border-radius:8px;margin-top:10px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .progress > i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#2dd4bf,#60a5fa);width:0;transition:width 900ms cubic-bezier(.2,.9,.26,1)}
+
+    /* projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:1000px){ .projects-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){ .projects-grid{grid-template-columns:1fr} }
+    .proj{
+      border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));
+      padding:14px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px;
+    }
+    .proj .img{height:140px;border-radius:10px;background:linear-gradient(90deg,#111827,#0b1220);display:grid;place-items:center;font-weight:700;color:var(--muted);overflow:hidden}
+    .proj h4{margin:4px 0 2px 0}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+    .proj .meta{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}
+    .tag-small{padding:6px 8px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:700;color:var(--muted);font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    @media (max-width:980px){ .contact-grid{grid-template-columns:1fr} }
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:520px){ .form-row{grid-template-columns:1fr} }
+
+    input[type=text], input[type=email], textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:transparent;color:#fff;font-size:14px;outline:none;
+      resize:vertical;
+    }
+    textarea{min-height:120px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* footer */
+    footer{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;border:1px solid var(--glass-border);background:transparent;margin-top:8px}
+
+    /* modal */
+    .modal{
+      position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);z-index:60;
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      width:min(920px,94%);background:linear-gradient(180deg, #071021, #071826);
+      padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+    }
+
+    /* small helpers */
+    .flex{display:flex;align-items:center}
+    .col{display:flex;flex-direction:column}
+    .muted{color:var(--muted)}
+    .hidden{display:none}
+    .center{display:grid;place-items:center}
+    .kbd{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);font-weight:700}
+
+    /* tiny animations */
+    @keyframes floaty {
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+      100%{transform:translateY(0)}
+    }
+    .avatar{animation:floaty 6s ease-in-out infinite}
+
+    /* utility */
+    .mb-8{margin-bottom:22px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#home" title="Go to top">
+        <div class="logo">VG</div>
+        <div>
+          <div style="font-weight:700">Vaishnavi Girkar</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Web Developer • Cloud Enthusiast</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="themeToggle" class="btn" title="Toggle theme">Toggle</button>
+        <a class="btn primary" href="#projects">View Projects</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-card panel" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="headline">
+          Hi, I'm <span style="color:#fff">Vaishnavi</span>
+          <span class="typed" id="typed">Web Developer</span>
+        </h1>
+        <p class="sub">I build responsive, accessible web apps and cloud-enabled solutions. I enjoy converting ideas into delightful interfaces and reliable infrastructure.</p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Hire Me</a>
+          <a class="btn" href="https://github.com/your-github" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+
+          <div style="margin-left:auto" class="socials">
+            <a class="btn" href="#about" title="About">About</a>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
+          <div class="chip">📍 Mumbai, India</div>
+          <div class="chip">🎓 AWS Cloud Practitioner</div>
+          <div class="chip">💼 Seeking Internship / Junior Roles</div>
+        </div>
+
+      </div>
+
+      <aside class="avatar-card panel" aria-label="Profile">
+        <div class="avatar" role="img" aria-label="Profile illustration">
+          <!-- Simple stylized SVG avatar placeholder -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#6a11cb"/>
+                <stop offset="1" stop-color="#2575fc"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#g1)"/>
+            <g transform="translate(0,0)">
+              <circle cx="100" cy="72" r="34" fill="#0b1220" opacity="0.95"/>
+              <rect x="34" y="117" rx="12" ry="12" width="132" height="62" fill="#061021" opacity="0.95"/>
+              <circle cx="80" cy="62" r="6" fill="#6ad4fe" opacity="0.9"/>
+            </g>
+          </svg>
+        </div>
+
+        <div style="text-align:center">
+          <div style="font-weight:800;font-family:Poppins, sans-serif">Vaishnavi Girkar</div>
+          <div class="tag">Front-end & Cloud | HTML • CSS • JS • AWS</div>
+        </div>
+
+        <div class="contact-mini">
+          <div class="chip">📧 <a href="mailto:vaishnavi@example.com" style="color:inherit;text-decoration:none">vaishnavi@example.com</a></div>
+          <div class="chip">📞 +91 90000 00000</div>
+        </div>
+
+        <div style="width:100%;display:flex;gap:8px;margin-top:6px">
+          <a class="btn" href="resume.pdf" download>Download Resume</a>
+          <a class="btn primary" href="#contact">Contact</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">About Me</h2>
+        <div class="small muted">Full-stack curious • Cloud-aware • Team player</div>
+      </div>
+
+      <div class="about-grid" style="margin-top:14px">
+        <div class="about">
+          <p>Hello! I'm Vaishnavi — a web developer with a passion for building clean user interfaces and practical cloud solutions. I enjoy learning cloud services (AWS), automating workflows, and writing clean, maintainable code. I love dancing and sketching in my free time — creativity fuels my approach to design and development.</p>
+
+          <h3 style="margin-top:16px">What I do</h3>
+          <ul class="muted">
+            <li>Design and develop responsive websites and single-page apps.</li>
+            <li>Work with APIs, perform client-side logic, and integrate with backend/cloud services.</li>
+            <li>Automate simple infrastructure tasks and backups using AWS tools.</li>
+          </ul>
+
+          <h3 style="margin-top:14px">Tools & Technologies</h3>
+          <div class="skills-grid" style="margin-top:8px">
+            <div class="skill">
+              <h5>HTML • CSS • JavaScript</h5>
+              <div class="stars" aria-hidden="true">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star muted">☆</span>
+              </div>
+              <div class="progress" aria-hidden="true" title="80%">
+                <i style="width:80%"></i>
+              </div>
+            </div>
+            <div class="skill">
+              <h5>React • Frontend Frameworks</h5>
+              <div class="stars" aria-hidden="true">★ ★ ★ ★ ☆</div>
+              <div class="progress" aria-hidden="true"><i style="width:74%"></i></div>
+            </div>
+            <div class="skill">
+              <h5>AWS Basics (S3, Lambda, DynamoDB)</h5>
+              <div class="stars" aria-hidden="true">★ ★ ★ ☆ ☆</div>
+              <div class="progress" aria-hidden="true"><i style="width:62%"></i></div>
+            </div>
+            <div class="skill">
+              <h5>Git & GitHub</h5>
+              <div class="stars" aria-hidden="true">★ ★ ★ ★ ☆</div>
+              <div class="progress" aria-hidden="true"><i style="width:80%"></i></div>
+            </div>
+            <div class="skill">
+              <h5>Python</h5>
+              <div class="stars" aria-hidden="true">★ ★ ★ ☆ ☆</div>
+              <div class="progress" aria-hidden="true"><i style="width:60%"></i></div>
+            </div>
+            <div class="skill">
+              <h5>CI/CD & Docker (basics)</h5>
+              <div class="stars" aria-hidden="true">★ ★ ☆ ☆ ☆</div>
+              <div class="progress" aria-hidden="true"><i style="width:48%"></i></div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>Education</h4>
+              <p class="muted">B.Sc / Diploma (Your College) — Year</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Certifications</h4>
+              <p class="muted">AWS Cloud Practitioner (Completed) • AWS Developer - In Progress</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Experience</h4>
+              <p class="muted">GPI Internship — Cloud & DevOps student projects: MongoDB backup automation, event-driven pipelines.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Hobbies</h4>
+              <p class="muted">Dancing — Winner in several competitions • Drawing & Sketching</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS (shortcut anchor) -->
+    <section id="skills" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Skills & Proficiency</h2>
+        <div class="small muted">Star rating + progress bars</div>
+      </div>
+
+      <div style="margin-top:12px" class="skills-grid">
+        <!-- Repeat skill blocks -->
+        <div class="skill">
+          <h5>HTML5 & CSS3</h5>
+          <div class="stars">★ ★ ★ ★ ★</div>
+          <div class="progress"><i style="width:92%"></i></div>
+        </div>
+        <div class="skill">
+          <h5>JavaScript (ES6+)</h5>
+          <div class="stars">★ ★ ★ ★ ☆</div>
+          <div class="progress"><i style="width:82%"></i></div>
+        </div>
+        <div class="skill">
+          <h5>React</h5>
+          <div class="stars">★ ★ ★ ★ ☆</div>
+          <div class="progress"><i style="width:76%"></i></div>
+        </div>
+        <div class="skill">
+          <h5>AWS (S3, Lambda)</h5>
+          <div class="stars">★ ★ ★ ☆ ☆</div>
+          <div class="progress"><i style="width:62%"></i></div>
+        </div>
+        <div class="skill">
+          <h5>Git & GitHub</h5>
+          <div class="stars">★ ★ ★ ★ ☆</div>
+          <div class="progress"><i style="width:84%"></i></div>
+        </div>
+        <div class="skill">
+          <h5>Python</h5>
+          <div class="stars">★ ★ ★ ☆ ☆</div>
+          <div class="progress"><i style="width:58%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Selected Projects</h2>
+        <div class="small muted">Click a project to preview</div>
+      </div>
+
+      <div style="margin-top:12px" class="projects-grid">
+        <article class="proj" data-proj='{"title":"Weather App","desc":"Fetches weather from API and displays forecast. Built with vanilla JS and OpenWeather API.","tech":"HTML, CSS, JS, API"}'>
+          <div class="img">Weather App — Screenshot</div>
+          <h4>Weather App</h4>
+          <p class="muted">API-driven weather dashboard with responsive layout and local caching.</p>
+          <div class="meta">
+            <span class="tag-small">OpenWeather API</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openProject(this)">Preview</button>
+              <a class="btn" href="https://github.com/your-github/weather-app" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-proj='{"title":"Stopwatch","desc":"Full feature stopwatch with start/stop/reset and lap recording. Single-page JavaScript app.","tech":"HTML, CSS, JS"}'>
+          <div class="img">Stopwatch UI</div>
+          <h4>Stopwatch</h4>
+          <p class="muted">Clean UI for timing and lap tracking; built as a learning project.</p>
+          <div class="meta">
+            <span class="tag-small">Vanilla JS</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openProject(this)">Preview</button>
+              <a class="btn" href="https://github.com/your-github/stopwatch" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-proj='{"title":"Tic-Tac-Toe","desc":"Two-player tic-tac-toe with simple AI option. Built with HTML, CSS, JavaScript.","tech":"HTML, CSS, JS"}'>
+          <div class="img">Tic-Tac-Toe</div>
+          <h4>Tic-Tac-Toe Game</h4>
+          <p class="muted">Interactive game with win/draw detection and score keeping.</p>
+          <div class="meta">
+            <span class="tag-small">Games</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openProject(this)">Preview</button>
+              <a class="btn" href="https://github.com/your-github/tic-tac-toe" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-proj='{"title":"MongoDB Backup Automation","desc":"Event-driven AWS automation that backs up MongoDB and stores snapshots in S3.","tech":"AWS, Lambda, Node.js"}'>
+          <div class="img">AWS Backup</div>
+          <h4>MongoDB Backup Automation</h4>
+          <p class="muted">Automates backups using Lambda, S3, and simple scheduling events.</p>
+          <div class="meta">
+            <span class="tag-small">AWS</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openProject(this)">Preview</button>
+              <a class="btn" href="https://github.com/your-github/mongo-backup" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-proj='{"title":"Event-driven Pipeline","desc":"Captures events, processes data, and stores results — uses IaC/CI for deployment.","tech":"Serverless, Docker, CI/CD"}'>
+          <div class="img">Data Pipeline</div>
+          <h4>Event-driven Pipeline</h4>
+          <p class="muted">Transforms and stores streaming data into analytic-friendly format.</p>
+          <div class="meta">
+            <span class="tag-small">Serverless</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openProject(this)">Preview</button>
+              <a class="btn" href="https://github.com/your-github/data-pipeline" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-proj='{"title":"Portfolio v1","desc":"This very portfolio in a previous design. Demonstrates responsive and accessible layout.","tech":"HTML, CSS, JS"}'>
+          <div class="img">Portfolio</div>
+          <h4>Portfolio v1</h4>
+          <p class="muted">Initial portfolio design — iteration-ready and mobile-first.</p>
+          <div class="meta">
+            <span class="tag-small">Personal</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openProject(this)">Preview</button>
+              <a class="btn" href="https://github.com/your-github/portfolio" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Get in touch</h2>
+        <div class="small muted">Questions, offers, or collaboration — let's talk.</div>
+      </div>
+
+      <div style="margin-top:12px" class="contact-grid">
+        <form id="contactForm" class="panel" onsubmit="return handleContact(event)" aria-label="Contact form">
+          <div class="form-row">
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+            <input id="email" name="email" type="email" placeholder="Your email" required />
+          </div>
+
+          <input id="subject" name="subject" type="text" placeholder="Subject" />
+
+          <textarea id="message" name="message" placeholder="Message (tell me about your project or opportunity)" required></textarea>
+
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+            <button class="btn primary" type="submit">Send Message</button>
+            <div class="small muted">Or email me at <a href="mailto:vaishnavi@example.com" style="color:inherit">vaishnavi@example.com</a></div>
+          </div>
+
+          <div id="formMsg" class="small" style="margin-top:10px"></div>
+        </form>
+
+        <aside class="panel">
+          <h4 style="margin-top:0">Contact details</h4>
+          <p class="muted">I’m open to internships, junior web developer roles, or freelance projects. Please include a short description of your project, timeline, and any links (repo or design).</p>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <div class="chip">📧 vaishnavi@example.com</div>
+            <div class="chip">📞 +91 90000 00000</div>
+            <div class="chip">🌐 Mumbai, India</div>
+          </div>
+
+          <h4 style="margin-top:18px">Quick links</h4>
+          <ul style="margin:8px 0 0 0;padding-left:18px;color:var(--muted)">
+            <li><a style="color:inherit" href="https://github.com/your-github" target="_blank">GitHub</a></li>
+            <li><a style="color:inherit" href="https://www.linkedin.com/in/your-linkedin" target="_blank">LinkedIn</a></li>
+            <li><a style="color:inherit" href="resume.pdf" download>Download Resume</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small muted">© <span id="year"></span> Vaishnavi Girkar — Built with ❤️</div>
+      <div class="flex">
+        <a class="small muted" href="#projects">Projects</a>
+        <div style="width:14px"></div>
+        <a class="small muted" href="#contact">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Project Modal -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-label="Project preview">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="modalTitle" style="margin:0">Project</h3>
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalBody" style="margin-top:12px" class="muted">Project details...</div>
+      <div style="margin-top:14px;text-align:right">
+        <a id="modalCode" class="btn" href="#" target="_blank">View code</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Small utility
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href.length > 1) {
+          const el = document.querySelector(href);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({behavior:'smooth', block:'start'});
+            history.replaceState(null, '', href);
+          }
+        }
+      });
+    });
+
+    // Typing effect (headline)
+    (function typing(){
+      const el = document.getElementById('typed');
+      const words = ['Web Developer','Frontend Engineer','Cloud Enthusiast','Problem Solver'];
+      let wi=0, ci=0, forward=true, wait=1200;
+      function step(){
+        const w = words[wi];
+        if(forward){
+          ci++;
+          if(ci> w.length){ forward=false; setTimeout(step, wait); return; }
+        } else {
+          ci--;
+          if(ci===0){ forward=true; wi=(wi+1)%words.length; }
+        }
+        el.textContent = w.slice(0,ci);
+        setTimeout(step, forward?120:60);
+      }
+      step();
+    })();
+
+    // Theme toggle (simple inversion of variables)
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = true;
+    themeToggle.addEventListener('click', () => {
+      dark = !dark;
+      if(!dark){
+        document.documentElement.style.setProperty('--bg', '#f5f7fb');
+        document.documentElement.style.setProperty('--panel', '#ffffff');
+        document.documentElement.style.setProperty('--muted', '#475569');
+        document.documentElement.style.setProperty('--glass', 'rgba(2,6,23,0.03)');
+        document.body.style.color = '#0b1220';
+      } else {
+        document.documentElement.style.setProperty('--bg', '#0b1020');
+        document.documentElement.style.setProperty('--panel', '#0f1724');
+        document.documentElement.style.setProperty('--muted', '#9aa4c0');
+        document.documentElement.style.setProperty('--glass', 'rgba(255,255,255,0.04)');
+        document.body.style.color = '#eef2ff';
+      }
+    });
+
+    // Simple project modal logic
+    function openProject(btn){
+      const article = btn.closest('.proj');
+      if(!article) return;
+      const data = JSON.parse(article.getAttribute('data-proj') || '{}');
+      $('#modalTitle').textContent = data.title || 'Project';
+      $('#modalBody').innerHTML = `<p style="margin:0 0 8px 0">${data.desc || ''}</p>
+        <div class="small muted">Tech: ${data.tech || '—'}</div>`;
+      const codeLink = article.querySelector('a[target="_blank"]');
+      if(codeLink){
+        $('#modalCode').href = codeLink.href;
+        $('#modalCode').style.display = 'inline-block';
+      } else {
+        $('#modalCode').style.display = 'none';
+      }
+      $('#modal').classList.add('open');
+      $('#modal').setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      $('#modal').classList.remove('open');
+      $('#modal').setAttribute('aria-hidden','true');
+    }
+    // close modal on background click
+    $('#modal').addEventListener('click', (e) => { if(e.target === $('#modal')) closeModal(); });
+
+    // Contact form handling (client-side)
+    function handleContact(e){
+      e.preventDefault();
+      const name = $('#name').value.trim();
+      const email = $('#email').value.trim();
+      const message = $('#message').value.trim();
+      const msgEl = $('#formMsg');
+
+      if(!name || !email || !message){
+        msgEl.textContent = 'Please complete all required fields.';
+        msgEl.style.color = 'var(--danger)';
+        return false;
+      }
+      // Basic email check
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        msgEl.textContent = 'Please enter a valid email address.';
+        msgEl.style.color = 'var(--danger)';
+        return false;
+      }
+
+      // Simulate sending (replace with real endpoint or use mailto)
+      msgEl.style.color = 'var(--muted)';
+      msgEl.textContent = 'Preparing message...';
+
+      // For a real site, replace this with a fetch() call to your backend/email service.
+      setTimeout(()=> {
+        msgEl.style.color = 'var(--success)';
+        msgEl.textContent = 'Thanks — your message was sent (demo). I will reply within a few business days.';
+        $('#contactForm').reset();
+      }, 900);
+
+      return false;
+    }
+
+    // Accessibility: keyboard escape closes modal
+    document.addEventListener('keydown', (e)=> {
+      if(e.key === 'Escape') {
+        if($('#modal').classList.contains('open')) closeModal();
+      }
+    });
+
+    // Animate progress bars on viewport enter
+    function revealProgress(){
+      const els = document.querySelectorAll('.progress i');
+      els.forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 80){
+          // width already set inline; animate by forcing reflow
+          el.style.transition = 'width 900ms cubic-bezier(.2,.9,.26,1)';
+        }
+      });
+    }
+    window.addEventListener('scroll', revealProgress, {passive:true});
+    window.addEventListener('load', revealProgress);
+  </script>
+</body>
+</html>
